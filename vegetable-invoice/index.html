@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vegetable Supplier Invoice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">DAILY BILLING SOFTWARE</div><h1>Vegetable Invoice</h1><p>Manage vegetables, update daily rates and create bills.</p></div>
+    <div class="top-actions"><button class="btn light" id="newBillBtn">＋ New bill</button><button class="btn primary" id="printBtn">Print / Save PDF</button></div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab active" data-tab="invoice">Create invoice</button>
+      <button class="tab" data-tab="vegetables">Vegetable list</button>
+      <button class="tab" data-tab="rates">Daily rates</button>
+      <button class="tab" data-tab="history">Bill history</button>
+    </nav>
+
+    <section id="invoice" class="panel active">
+      <div class="section-heading"><div><h2>New invoice</h2><p>Add the items supplied today. Amounts calculate automatically.</p></div><span class="pill">Live calculation</span></div>
+      <div class="form-grid bill-meta">
+        <label>Supplier / Shop name<input id="shopName" placeholder="e.g. Sharma Vegetable Supplier"></label>
+        <label>Customer name<input id="customerName" placeholder="Customer name (optional)"></label>
+        <label>Bill date<input id="billDate" type="date"></label>
+        <label>Invoice number<input id="invoiceNo" readonly></label>
+      </div>
+      <div class="table-wrap">
+        <table id="billTable">
+          <thead><tr><th>#</th><th>Vegetable</th><th>Quantity</th><th>Unit</th><th>Rate (₹ / kg)</th><th>Amount (₹)</th><th class="no-print"></th></tr></thead>
+          <tbody id="billRows"></tbody>
+        </table>
+      </div>
+      <div class="row-actions"><button class="btn outline" id="addRowBtn">＋ Add vegetable row</button><span class="muted">Rates are stored per kg; gram quantities are converted automatically.</span></div>
+      <div class="bottom-grid">
+        <label class="notes-label">Notes<textarea id="billNotes" rows="3" placeholder="Optional notes..."></textarea></label>
+        <div class="total-card">
+          <div class="total-line"><span>Total items</span><strong id="itemCount">0</strong></div>
+          <div class="total-line grand"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div>
+          <button class="btn primary full" id="saveBillBtn">Save bill</button>
+          <p class="tiny">Saved bills stay in this browser on this device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vegetables" class="panel">
+      <div class="section-heading"><div><h2>Vegetable list</h2><p>Add each vegetable once. You can reuse it in every bill.</p></div></div>
+      <form id="vegetableForm" class="inline-form">
+        <label>Vegetable name<input id="vegName" required placeholder="e.g. Potato"></label>
+        <label>Default rate (₹ / kg)<input id="vegRate" type="number" min="0" step="0.01" placeholder="e.g. 30"></label>
+        <button class="btn primary" type="submit">Add vegetable</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Vegetable</th><th>Latest rate (₹ / kg)</th><th class="no-print">Action</th></tr></thead><tbody id="vegetableRows"></tbody></table></div>
+      <p class="tiny">You can edit or delete a vegetable. Deleting it will not change already saved bills.</p>
+    </section>
+
+    <section id="rates" class="panel">
+      <div class="section-heading"><div><h2>Update daily rates</h2><p>Change today's market price. The selected bill date is used for the rate entry.</p></div></div>
+      <div class="rate-date"><label>Rate date<input id="rateDate" type="date"></label><button class="btn outline" id="todayRateBtn">Use today</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Vegetable</th><th>Rate (₹ / kg)</th><th>Update</th></tr></thead><tbody id="rateRows"></tbody></table></div>
+      <p class="tiny">A rate is saved against its date. If no rate exists for a date, the latest available rate is shown.</p>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="section-heading"><div><h2>Saved bills</h2><p>Open, print or delete previously saved invoices.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Invoice no.</th><th>Bill date</th><th>Customer</th><th>Total</th><th class="no-print">Actions</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+    </section>
+    <footer>Vegetable Invoice • Your data is saved locally in this browser.</footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
